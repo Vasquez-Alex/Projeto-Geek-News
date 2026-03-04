@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header{
+    height: 300px;
+    width: 100%;
+    border-bottom: 2px solid #eee;
+    background-color: #fff;
+}
+
+.header-top{
+    background-color: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5%;
+    font-size: 12px;
+}
+
+.logo{
+    background-color: aqua;
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    align-items: center;
+}
+
+header > img{
+    width: 100%;
+    height: 100%;
+}
+
+.noticias{
+    display: flex;
+    align-items: center;
+    width: 50%;
+}
+
+.urgente{
+    background-color: hsl(0, 100%, 50%);
+    padding: 2px 8px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.header-main{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid  #eee;
+}
+
+.header-main img{
+    width: 200px;
+    height: 200px;
+    border-radius: 100%;
+}
+
+.logo h1{
+    color: #1a3a5a;
+    font-size: 40px;
+    margin-bottom: none;
+    display: flex;
+}
+
+.logo span{
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.pesquisa{
+    display: flex;
+    background-color: aqua;
+    border-radius: 20px;
+    padding: 5px 15px;
+}
+
+.pesquisa input{
+    border: none;
+    background-color: none;
+    outline: none;
+    padding: 5px;
+}
+
+.header-nav ul{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 15px 0;
+}
+
+.header-nav li{
+    margin: 0 20px;
+}
+
+.header-nav a{
+    text-decoration: none;
+    color: #1a3a5a;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.header-nav a:hover{
+    color: #1a1a1a;
+    text-decoration: underline;
+    font-size: large;
+}
