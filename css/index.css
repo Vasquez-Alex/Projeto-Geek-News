@@ -1,0 +1,757 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #d0eee7;
+    background-attachment: fixed;
+    color: #1a3a5a;
+}
+
+header{
+    min-height: 230px;
+    width: 100%;
+    background-color: #0000;
+    border-bottom: 2px solid #000000;
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+}
+
+.header-top{
+    background-color: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5%;
+    font-size: 12px;
+}
+
+.logo{
+    background-color: hsla(339, 50%, 50%, 0.600);
+    width: 100px;
+    height: 100px;
+    align-items: center;
+    border-radius: 30%;
+}
+
+header > img{
+    width: 100%;
+    height: 100%;
+}
+
+.noticias{
+    display: flex;
+    align-items: center;
+    width: 50%;
+}
+
+.urgente{
+    background-color: hsl(0, 100%, 50%);
+    padding: 2px 8px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px 5%;          /* ou 50px/30px para menor */
+    min-height: 220px;         /* altura fixa/mínima do header */
+    border-bottom: 1px solid #eee;
+    background-image: url('../img/fundo-geek.png');
+    background-size: cover;    /* ou contain/100% 100% */
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.header-main img{
+    width: 100%;
+    height: 300px;
+}
+
+.logo h1{
+    color: #000000;
+    font-size: 50px;
+    margin-bottom: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;}
+
+.logo span{
+    display: block;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-top: none;
+    margin-left: 23px;
+    margin-top: -10px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #fff;
+}
+
+.pesquisa{
+    display: flex;
+    background-color: hsla(339, 50%, 50%, 0.600);
+    border-radius: 20px;
+    padding: 5px 15px;
+}
+
+.pesquisa input{
+    border: none;
+    background-color: none;
+    outline: none;
+    padding: 5px;
+}
+
+.header-nav ul{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 15px 0;
+}
+
+.header-nav li{
+    margin: 0 20px;
+}
+
+.header-nav a{
+    text-decoration: none;
+    color: var(--text-contraste);
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 0 0 5px var(--texto-nav);
+}
+
+.header-nav a:hover{
+    color: var(--text-comum);
+    text-decoration: underline;
+    font-size: large;
+}
+
+/* Container pai para as duas colunas abaixo do destaque que é conts */
+.main-content {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espaço entre a esquerda e a direita */
+    width: 90%;
+    margin: 20px auto;
+}
+
+.cont_esq {
+    background-color: var(--border-cada);
+    flex: 1; /* Ocupa metade do espaço do main containt */
+    max-width: 500px;
+    border: 3px solid #ff073a;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.341);
+}
+
+.cont_dir {
+    background-color: var(--border-cada);
+    max-width: 500px;
+    max-height: 390px;
+    padding: 20px;
+    border: 3px solid #00d4ff;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+}
+
+.sidebar-title {
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.sidebar-title h3 {
+    font-size: 18px;
+    color: var(--text-comum);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.news-list {
+    list-style: none;
+}
+
+.news-list li {
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 4px solid #d32f2f; /* Vermelho Clarim Diário */
+    transition: 0.3s;
+}
+
+.news-list li:hover {
+    border-left: 4px solid #00d4ff; /* Muda de cor no hover */
+    padding-left: 15px;
+}
+
+.news-list .tag {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--text-comum);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.news-list a {
+    text-decoration: none;
+    color: var(--text-comum);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: block;
+}
+
+.news-list a:hover {
+    color: #000;
+}
+
+/* dr doom, dps ver como melhorar mais */
+.pri_apre {
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.cont {
+    background-color: var(--border-cada);
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 15px rgba(0, 140, 255, 0.5); /* Sombra mais suave */
+    display: flex; /* Esse foi complexo de descobrir, estude mais */
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.cont:hover img {
+    transform: scale(1.05);
+    transition: 0.5s;
+}
+
+.cont img {
+    width: 350px;
+    height: auto;
+    object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+}
+
+.texto-noticia {
+    padding: 25px; /* Espaçamento interno para o texto ficar mais bonito */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--border-cada);
+}
+
+.pri_apre h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: var(--text-comum) !important; /* demorei dms para consertar esse, mas consegui */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-bottom: 5px;
+}
+
+.cont h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--text-comum);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais limpa e no tema */
+    border-bottom: 3px solid #e63946; /* Um detalhe em vermelho (estilo Clarim la das hqs) */
+    padding-bottom: 5px;
+}
+
+.cont h3 {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6; /* Aumenta o espaço entre linhas, melhora muito a leitura */
+    font-weight: normal; /* H3 por padrão é negrito, normal fica mais elegante para corpo de texto */
+}
+
+.cont_esq h2{
+    text-align: center;
+    padding-top: 20px;
+    font-size: 20px;
+}
+
+/* a partir daqui é os bglh do slider */
+
+.base-slide{
+    padding: 20px;
+    background: var(--border-cada);
+    margin: 0px 0;
+    border-radius: 20px;
+}
+
+.slider{
+    margin: 0px auto;
+    width: 100%;
+    max-width: 450px;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slides{
+    width: 400%;
+    height: 100%;
+    display: flex;
+}
+
+.slides input{
+    display: none;
+}
+
+.slide{
+    width: 25%;
+    transition: 2s;
+}
+
+.slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 250px;
+}
+
+/* limite extra na primeira imagem do slide */
+.slide.first img {
+    max-height: 230px;
+    object-fit: contain;
+}
+
+.navigation-manual{
+    position: absolute;
+    width: 100%;
+    bottom: 10px;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.manual-btn{
+    border: 2px solid hsl(0, 0%, 0%);
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.manual-btn:not(:last-child){
+    margin-right: 40px;
+}
+
+.manual-btn:hover{
+    background-color: #fff;
+}
+
+#radio1:checked ~ .first{
+    margin-left: 0;
+}
+
+#radio2:checked ~ .first{
+    margin-left: -25%;
+}
+
+#radio3:checked ~ .first{
+    margin-left: -50%;
+}
+
+#radio4:checked ~ .first{
+    margin-left: -75%;
+}
+
+.navigation-auto div{
+    border: 2px solid #ccc;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.navigation-auto{
+    position: absolute;
+    width: 100%;
+    margin-top: 360px;
+    display: flex;
+    justify-content: center;
+}
+
+.navigation-auto div:not(:last-child){
+    margin-right: 40px;
+}
+
+#radio1:checked ~ .navigation-auto .autobtn1{
+    background-color: #fff;
+}
+
+#radio2:checked ~ .navigation-auto .autobtn2{
+    background-color: #fff;
+}
+
+#radio3:checked ~ .navigation-auto .autobtn3{
+    background-color: #fff;
+}
+
+#radio4:checked ~ .navigation-auto .autobtn4{
+    background-color: #fff;
+}
+
+.quemsomos {
+    background-image: url(../img/footer_geek.png);
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 280px; /* mantém altura adequada */
+    width: 100%;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;        
+    align-items: center;
+    background-color: #0f1822; /* fallback se a imagem não cobrir 100% */
+}
+
+.quemsomos h2{
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #000;
+}
+
+.quemsomos p{
+    color: #fff;
+    font-size: 14px;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.5;
+    text-shadow: 0 0 5px #000;
+}
+
+footer{
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 0px;
+}
+
+.main-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px; 
+    width: 95%; 
+    margin: 30px auto;
+}
+
+/* precisa fazer mais coisas e terminar outras paginas */
+
+.more {
+    clear: both;
+    background-color: var(--border-cada);
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    border: 3px solid #5ea0f8;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.more-item {
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centraliza horizontalmente */
+    justify-content: flex-start; /* mantém o conteúdo no topo */
+    gap: 6px;
+    color: var(--text-comum);
+}
+
+.more-item p{
+    font-size: 13px;
+    color: var(--text-comum) !important;
+    line-height: 1.5;
+}
+
+.more-item li{
+    font-size: 13px;
+    color: var(--text-comum) !important;
+    line-height: 1.5;
+    list-style: none;
+}
+
+/* Linha separadora entre os itens, exceto no último */
+.more-item:not(:last-child) {
+    border-right: 1px solid #ddd;
+}
+
+.more-item h4 {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* destaque temporário ao clicar no menu */
+.highlight-temporaria {
+    animation: foco-destaque 1.4s ease-out;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+}
+
+/* Animação para o destaque temporário #HELP */
+@keyframes foco-destaque {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.0);
+        transform: scale(1);
+    }
+    40% {
+        box-shadow: 0 0 30px 15px rgba(255, 255, 0, 0.35);
+        border-color: #ffd700;
+        transform: scale(1.01);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.0);
+        border-color: #5ea0f8;
+        transform: scale(1);
+    }
+}
+
+.more-item p, .more-item ul {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.more-item a {
+    color: #00d4ff;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-more {
+    background-color: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-more:hover {
+    background-color: #d32f2f;
+}
+
+/* Aqui anulei a vitrine que corrompe tudo */
+.more.vitrine-layout {
+    display: block; 
+    text-align: left;
+}
+
+/* aqui fiz o layout de fundo ocupar todo seu espaço */
+.vitrine-layout .card-vitrine {
+    width: 100%;
+    display: block;
+    text-align: left;
+}
+
+/* maior confusao, mas implementei o sistema de prioridade */
+.vitrine-layout .vitrine-body {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* Ajuste das proporções para não esmagar o texto */
+.vitrine-layout .noticia-principal {
+    flex: 1.2;
+}
+
+.vitrine-layout .noticias-secundarias {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid #dbe7f5;
+    border-radius: 16px;
+}
+
+/* Ajuste das imagens secundárias para não sumirem */
+.item-secundario img {
+    min-width: 100px;
+    height: 70px;
+}
+
+.texto-secundario a {
+    text-decoration: none;
+    color: var(--text-comum); /* Cor padrão */
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.texto-secundario a:hover {
+    color: #d32f2f; 
+    text-decoration: underline;
+}
+
+.item-secundario {
+    display: flex;
+    align-items: flex-start; /* Alinhando o texto pelo topo da imagem */
+    gap: 15px;
+    padding: 10px;
+    background: var(--border-cada);
+    border: 1px solid #d8e4f2;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.item-secundario + .item-secundario {
+    margin-top: 8px;
+}
+
+.item-secundario:last-child {
+    border-bottom: none; /* Tira a linha da última notícia */
+}
+
+.item-secundario img {
+    width: 120px; /* Aumentei um pouco para preencher mais o lado direito */
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0; /* Impede que a imagem "esmague" se o texto for longo */
+}
+
+.item-secundario:hover img {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.noticia-principal:hover .img-container img {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.vitrine-header {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    
+    /* ADICIONE ESTAS LINHAS ABAIXO */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.vitrine-header h2 {
+    color: #d32f2f;
+    margin: 0;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* Criando uma linha vermelha centralizada só embaixo do texto */
+.vitrine-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px; /* Tamanho da linhinha */
+    height: 3px;
+    background-color: #d32f2f;
+}
+
+.vitrine-body {
+    display: flex;
+    gap: 40px; /* Aumentei o espaço entre as colunas para respirar melhor */
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* Coluna da Esquerda (Destaque) */
+.noticia-principal {
+    flex: 1.5; /* Ocupa 60% do espaço */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Coluna da Direita (Lista) */
+.noticias-secundarias {
+    flex: 1; /* Ocupa 40% do espaço */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Empilha de cima para baixo mantendo espaçamento */
+    align-items: stretch;
+    gap: 10px;
+}
+
+/* Estilo escuro  */
+
+:root {
+    /* Cores Tema Claro */
+    --bg-body: #d0eee7;
+    --bg-card: #ffffff;
+    --texto-principal: #1a3a5a;
+    --borda-card: #5ea0f8;
+    --border-cada: #ffffff;
+    --texto-nav: #00ff00;
+    --text-comum: #000000;
+    --text-contraste: #1a1a1a;
+}
+
+[data-theme="dark"] {
+    /* Cores Tema Escuro */
+    --bg-body: #0f172a; /* Azul marinho bem escuro */
+    --bg-card: #1e293b; /* Cinza azulado escuro */
+    --texto-principal: #f8fafc;
+    --borda-card: #38bdf8;
+    --border-cada: #2f295c;
+    --texto-nav: #ff0000;
+    --text-comum: #ffffff;
+    --text-contraste: #153ba2;
+}
+
+[data-theme="dark"] .header-main {
+    filter: brightness(0.8) contrast(1.2);
+    background-image: url('../img/Clarim_black.png'); /* Se tiver uma versão escura */
+}
+
+/* Faça o mesmo para o body e outros elementos */
+body {
+    background-color: var(--bg-body);
+    color: var(--texto-principal);
+}
+
+.img-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: filter 0.3s;
+}
